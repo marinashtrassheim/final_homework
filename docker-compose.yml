@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    container_name: my_postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8
+    container_name: my_mysql
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  iceberg-rest:
+    image: tabulario/iceberg-rest:latest
+    container_name: my_iceberg_rest
+    environment:
+      - CATALOG_WAREHOUSE=/warehouse
+      - CATALOG_CLEAR_DB_ON_START=true
+    volumes:
+       - iceberg_warehouse:/warehouse
+    ports:
+      - "8181:8181"
+
+  trino:
+    image: trinodb/trino:latest
+    container_name: my_trino
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./catalogs:/etc/trino/catalog
+    depends_on:
+      - postgres
+      - mysql
+      - iceberg-rest
+
+volumes:
+  postgres_data:
+  mysql_data:
+  iceberg_warehouse:

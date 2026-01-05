@@ -1,0 +1,27 @@
+# Файл с паролями
+.env
+
+# Данные БД Docker
+postgres_data/
+mysql_data/
+
+# Виртуальное окружение Python
+.venv/
+venv/
+env/
+
+# Файлы IDE
+.idea/
+.vscode/
+*.swp
+
+# Кеш Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Системные файлы Mac
+.DS_Store
